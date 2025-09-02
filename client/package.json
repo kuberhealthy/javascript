@@ -1,0 +1,13 @@
+{
+  "name": "@kuberhealthy/client",
+  "version": "0.1.0",
+  "description": "Node.js client for Kuberhealthy",
+  "main": "index.js",
+  "files": ["index.js"],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

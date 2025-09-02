@@ -1,3 +1,5 @@
+const { KuberhealthyClient } = require('@kuberhealthy/client');
+
 const reportingURL = process.env.KH_REPORTING_URL;
 const runUUID = process.env.KH_RUN_UUID;
 
@@ -6,34 +8,17 @@ if (!reportingURL || !runUUID) {
   process.exit(1);
 }
 
-// report sends a result to Kuberhealthy
-async function report(ok, errors) {
-  const res = await fetch(reportingURL, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'kh-run-uuid': runUUID,
-    },
-    body: JSON.stringify({ ok, errors }),
-  });
-
-  if (res.ok) {
-    return;
-  }
-
-  const text = await res.text();
-  throw new Error(`Kuberhealthy responded with ${res.status}: ${text}`);
-}
+const client = new KuberhealthyClient(reportingURL, runUUID);
 
 async function main() {
   try {
     // Add your check logic here.
-    await report(true, []);
+    await client.report(true, []);
     console.log('Reported success to Kuberhealthy');
   } catch (err) {
     console.error('Check logic failed:', err);
     try {
-      await report(false, [err.message]);
+      await client.report(false, [err.message]);
     } catch (e) {
       console.error('Failed to report failure:', e);
     }
@@ -42,5 +27,3 @@ async function main() {
 }
 
 main();
-
-module.exports = { report };
