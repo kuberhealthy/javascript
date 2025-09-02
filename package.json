@@ -1,10 +1,16 @@
 {
-  "name": "kuberhealthy-javascript-client",
+  "name": "kuberhealthy-check-example",
   "version": "0.1.0",
-  "description": "Example Kuberhealthy external check written in JavaScript",
+  "private": true,
+  "description": "Example external check for Kuberhealthy using the JavaScript client",
   "main": "check.js",
   "scripts": {
     "start": "node check.js"
   },
-  "dependencies": {}
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@kuberhealthy/client": "file:./client"
+  }
 }
